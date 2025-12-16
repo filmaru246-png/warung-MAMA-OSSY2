@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warung MAMA OSSY - Bakso, Mie Ayam, Soto Lezat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #FFD166;
+            --accent: #06D6A0;
+            --light: #FFFCF9;
+            --dark: #333333;
+            --warning: #FF9E6D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+            animation: spin 8s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 209, 102, 0.1) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+            animation: fadeInLeft 1s ease-out;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .hero-text h1 span {
+            color: var(--warning);
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .cta-button:hover {
+            background-color: var(--warning);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        .hero-visual {
+            flex: 1;
+            position: relative;
+            height: 400px;
+            animation: fadeInRight 1s ease-out;
+        }
+        
+        /* 3D Food Animation */
+        .food-3d-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 1000px;
+        }
+        
+        .food-item {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transform-style: preserve-3d;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+            border: 5px solid white;
+        }
+        
+        .bakso {
+            top: 20%;
+            left: 10%;
+            background-image: url('https://i.ibb.co.com/FLcpgH28/bakso.jpg');
+            animation: floatBakso 6s infinite;
+        }
+        
+        .mie-ayam {
+            top: 10%;
+            right: 20%;
+            background-image: url('https://i.ibb.co.com/hFtRywtS/mieayam.jpg');
+            animation: floatMie 7s infinite;
+        }
+        
+        .soto {
+            bottom: 20%;
+            right: 10%;
+            background-image: url('https://i.ibb.co.com/LdJPD4zP/sotoayam.jpg');
+            animation: floatSoto 8s infinite;
+        }
+        
+        @keyframes floatBakso {
+            0%, 100% { transform: translateY(0) rotateY(0deg) scale(1); }
+            50% { transform: translateY(-20px) rotateY(180deg) scale(1.05); }
+        }
+        
+        @keyframes floatMie {
+            0%, 100% { transform: translateY(0) rotateY(0deg) scale(1); }
+            50% { transform: translateY(-25px) rotateY(180deg) scale(1.05); }
+        }
+        
+        @keyframes floatSoto {
+            0%, 100% { transform: translateY(0) rotateY(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotateY(180deg) scale(1.05); }
+        }
+        
+        /* Marquee Section */
+        .marquee-container {
+            background-color: var(--secondary);
+            padding: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .marquee {
+            padding: 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .marquee-2 {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .marquee-2 .marquee-content {
+            animation: marqueeReverse 20s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        @keyframes marqueeReverse {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* Menu Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .menu {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .menu-card {
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            transform-style: preserve-3d;
+            position: relative;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .menu-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+        
+        .menu-card:hover .menu-img {
+            transform: scale(1.05);
+        }
+        
+        .menu-info {
+            padding: 25px;
+        }
+        
+        .menu-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .price {
+            color: var(--warning);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* WA Order Button */
+        .wa-order-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        .wa-order-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        .wa-order-btn i {
+            margin-right: 8px;
+        }
+        
+        /* Keunggulan Section */
+        .keunggulan {
+            padding: 100px 0;
+            background-color: rgba(255, 209, 102, 0.1);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Kontak Section */
+        .kontak {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-detail i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-right: 15px;
+            width: 40px;
+        }
+        
+        .map-container {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 300px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #666;
+        }
+        
+        /* Floating WA Button */
+        .floating-wa-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .floating-wa-btn:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo .logo {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 50px;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .marquee-content {
+                font-size: 1rem;
+            }
+            
+            .floating-wa-btn {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 130px 0 70px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .menu, .keunggulan, .kontak {
+                padding: 70px 0;
+            }
+            
+            .marquee-content {
+                font-size: 0.9rem;
+            }
+            
+            .floating-wa-btn {
+                bottom: 15px;
+                right: 15px;
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    MAMA OSSY
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#beranda">Beranda</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#keunggulan">Keunggulan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Marquee 1 -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <div class="marquee-content">
+                <i class="fas fa-star"></i> PROMO SPESIAL: Pesan 2 porsi bakso dapat diskon 10%! <i class="fas fa-star"></i> 
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fab fa-whatsapp"></i> PESAN VIA WA: 085288764894 - Langsung kirim ke chat! <i class="fab fa-whatsapp"></i>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fas fa-clock"></i> Buka setiap hari 08:00 - 21:00 WIB <i class="fas fa-clock"></i>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fas fa-truck"></i> Gratis ongkir untuk pesanan di atas Rp 30.000! <i class="fas fa-truck"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Marquee 2 (Tambahan) -->
+    <div class="marquee-container marquee-2">
+        <div class="marquee">
+            <div class="marquee-content">
+                <i class="fas fa-fire"></i> BAKSO SPESIAL: Rp 5.000-13.000 - Daging sapi pilihan, kuah kaldu 8 jam! <i class="fas fa-fire"></i>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fas fa-utensils"></i> MIE AYAM KOMPLIT: Rp 10.000 - Ayam suwir melimpah + pangsit goreng! <i class="fas fa-utensils"></i>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <i class="fas fa-pepper-hot"></i> SOTO AYAM: Rp 10.000 - Bumbu rempah lengkap, ayam suwir spesial! <i class="fas fa-pepper-hot"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero / Beranda Section -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Rasa <span>Autentik</span> Warung MAMA OSSY</h1>
+                    <p>Nikmati kelezatan bakso, mie ayam, dan soto dengan cita rasa rumahan yang membuat ketagihan. Dibuat dengan bahan-bahan segar dan bumbu rahasia turun temurun.</p>
+                    <a href="#menu" class="cta-button">Lihat Menu Lengkap <i class="fas fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="food-3d-container">
+                        <div class="food-item bakso"></div>
+                        <div class="food-item mie-ayam"></div>
+                        <div class="food-item soto"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Menu Andalan Kami</h2>
+            </div>
+            
+            <div class="menu-items">
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://i.ibb.co.com/FLcpgH28/bakso.jpg');"></div>
+                    <div class="menu-info">
+                        <h3>Bakso Spesial</h3>
+                        <span class="price">Rp 5.000 - Rp 13.000</span>
+                        <p>Bakso daging sapi pilihan dengan kuah kaldu sapi yang gurih. Tersedia dalam berbagai porsi dan isian. Bakso jumbo kami ukurannya extra besar!</p>
+                        <a href="https://wa.me/6285288764894?text=Halo%20Warung%20MAMA%20OSSY%2C%20saya%20mau%20pesan%20Bakso%20Spesial" class="wa-order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan via WA
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://i.ibb.co.com/hFtRywtS/mieayam.jpg');"></div>
+                    <div class="menu-info">
+                        <h3>Mie Ayam Komplit</h3>
+                        <span class="price">Rp 10.000</span>
+                        <p>Mie ayam dengan potongan daging ayam yang melimpah, disajikan dengan pangsit goreng dan kuah kaldu. Bisa tambah bakso atau pangsit.</p>
+                        <a href="https://wa.me/6285288764894?text=Halo%20Warung%20MAMA%20OSSY%2C%20saya%20mau%20pesan%20Mie%20Ayam%20Komplit" class="wa-order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan via WA
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <div class="menu-img" style="background-image: url('https://i.ibb.co.com/LdJPD4zP/sotoayam.jpg');"></div>
+                    <div class="menu-info">
+                        <h3>Soto Ayam</h3>
+                        <span class="price">Rp 10.000</span>
+                        <p>Soto ayam dengan bumbu rempah yang khas, disajikan dengan suwiran ayam, tauge, dan sambal spesial. Nikmat disantap dengan nasi hangat.</p>
+                        <a href="https://wa.me/6285288764894?text=Halo%20Warung%20MAMA%20OSSY%2C%20saya%20mau%20pesan%20Soto%20Ayam" class="wa-order-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Pesan via WA
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section class="keunggulan" id="keunggulan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keunggulan Kami</h2>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Bahan Segar</h3>
+                    <p>Kami hanya menggunakan bahan-bahan segar pilihan untuk menjaga kualitas dan rasa masakan. Daging sapi dan ayam dipilih yang terbaik.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Bumbu Tradisional</h3>
+                    <p>Racikan bumbu turun temurun dengan cita rasa autentik yang membuat ketagihan. Rempah-rempah pilihan diracik dengan teliti.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Hemat Waktu</h3>
+                    <p>Proses penyajian cepat, cocok untuk Anda yang ingin makan enak tanpa menunggu lama. Makan siang atau malam, kami siap melayani.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Dengan kualitas premium, kami menawarkan harga yang ramah di kantong semua kalangan. Rasa mewah dengan harga bersahabat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section class="kontak" id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Kunjungi Warung Kami</h3>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Alamat</h4>
+                            <p>Jl. Kepodang RT.01 RW.03 Bajing Kulon Kroya Cilacap</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <h4>Pesan via WhatsApp</h4>
+                            <p>085288764894</p>
+                            <p style="font-size: 0.9em; color: #666;">Klik tombol hijau di kanan bawah untuk pesan cepat!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Jam Operasional</h4>
+                            <p>Setiap Hari: 08:00 - 21:00 WIB</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail">
+                        <i class="fas fa-shopping-cart"></i>
+                        <div>
+                            <h4>Cara Pesan</h4>
+                            <p>1. Datang langsung ke warung<br>
+                               2. Pesan via WhatsApp (klik tombol hijau)<br>
+                               
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <div style="text-align: center; padding: 20px;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 4rem; color: #FF6B6B; margin-bottom: 15px;"></i>
+                        <p>Warung MAMA OSSY</p>
+                        <p>Jl. Kepodang RT.01 RW.03</p>
+                        <p>Bajing Kulon Kroya Cilacap</p>
+                        <p style="margin-top: 15px; font-size: 0.9em; color: #888;">Lokasi tepat di pertigaan jalan utama desa, dekat SD Bajing Kulon</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <i class="fas fa-utensils"></i>
+                        MAMA OSSY
+                    </div>
+                    <p>Warung MAMA OSSY menyajikan masakan tradisional dengan cita rasa autentik yang membuat ketagihan. Kami berkomitmen memberikan pengalaman makan yang memuaskan dengan harga terjangkau.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Menu Cepat</h4>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#keunggulan">Keunggulan</a></li>
+                        <li><a href="#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Hubungi Kami</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Kepodang RT.01 RW.03 Bajing Kulon Kroya Cilacap</li>
+                        <li><i class="fab fa-whatsapp"></i> 085288764894 (Pesan via WA)</li>
+                        <li><i class="fas fa-clock"></i> Setiap Hari: 08:00 - 21:00 WIB</li>
+                        <li><i class="fas fa-tag"></i> Bakso: Rp 5.000-13.000 | Mie Ayam: Rp 10.000 | Soto: Rp 10.000</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Warung MAMA OSSY. All rights reserved. | 
+                    <a href="https://wa.me/6285288764894" style="color: var(--accent); margin: 0 5px;"><i class="fab fa-whatsapp"></i> Pesan via WhatsApp</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285288764894?text=Halo%20Warung%20MAMA%20OSSY%2C%20saya%20mau%20pesan%20makanan" class="floating-wa-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add animation to elements when scrolling
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements to animate on scroll
+        document.querySelectorAll('.menu-card, .feature-card, .contact-detail').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+        
+        // Pause marquee on hover
+        document.querySelectorAll('.marquee-content').forEach(marquee => {
+            marquee.addEventListener('mouseenter', () => {
+                marquee.style.animationPlayState = 'paused';
+            });
+            
+            marquee.addEventListener('mouseleave', () => {
+                marquee.style.animationPlayState = 'running';
+            });
+        });
+        
+        // WA Order button click tracking
+        document.querySelectorAll('.wa-order-btn, .floating-wa-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // You can add analytics tracking here if needed
+                console.log('WA order button clicked');
+            });
+        });
+    </script>
+</body>
+</html>
